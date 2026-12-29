@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-29T12:00:00.000Z",
+  "bookmarks": [
+    {
+      "tweet_id": "2137700136667040001",
+      "status": "available",
+      "captured_via": "graphql",
+      "created_at": "2026-12-28T18:00:00.000Z",
+      "full_text": "Open-source UI craft skill collection for coding agents: https://github.com/example/ui-craft",
+      "author": { "screen_name": "demo_builder", "name": "Demo Builder" },
+      "entities": {
+        "urls": [{ "url": "https://t.co/demo1", "expanded_url": "https://github.com/example/ui-craft", "display_url": "github.com/example/ui-craft" }],
+        "hashtags": [],
+        "mentions": []
+      },
+      "media": [],
+      "folders": []
+    },
+    {
+      "tweet_id": "2137700136667040002",
+      "status": "available",
+      "captured_via": "graphql",
+      "created_at": "2026-12-28T19:30:00.000Z",
+      "full_text": "Clean paper-cut transition breakdown for short-form video editing.",
+      "author": { "screen_name": "motion_lab", "name": "Motion Lab" },
+      "entities": { "urls": [], "hashtags": [], "mentions": [] },
+      "media": [
+        {
+          "type": "video",
+          "duration_ms": 14000,
+          "thumbnail_url": "https://pbs.twimg.com/thumb_demo.jpg",
+          "variants": [{ "bitrate": 2176000, "content_type": "video/mp4", "url": "https://video.twimg.com/demo_720p.mp4" }]
+        }
+      ],
+      "folders": []
+    },
+    {
+      "tweet_id": "2137700136667040003",
+      "status": "available",
+      "captured_via": "graphql",
+      "created_at": "2026-12-29T08:15:00.000Z",
+      "full_text": "Full 40-minute talk on how to structure practical AI workflows.",
+      "author": { "screen_name": "ai_talks", "name": "AI Talks" },
+      "entities": { "urls": [], "hashtags": [], "mentions": [] },
+      "media": [],
+      "folders": []
+    }
+  ]
+}

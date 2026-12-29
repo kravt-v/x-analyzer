@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="bw" class="preload">
+<head>
+  <meta charset="UTF-8">
+  <title>kravt_ · X-Analyzer</title>
+  <style>
+    :root {
+      --fire: linear-gradient(84deg, #FD2634 0%, #FF6B21 50%, #FFE014 100%);
+      --bg: #101010;
+      --bg-image: none;
+      --surface: #171717;
+      --surface-hover: #222222;
+      --ink: #F7F6F2;
+      --muted: #9E9D99;
+      --dim: #6E6D69;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.30);
+      --btn-bg: #F7F6F2;
+      --btn-fg: #101010;
+      --btn-hover: #FFFFFF;
+      --btn-filter: none;
+      --seg-active-bg: #F7F6F2;
+      --seg-active-fg: #101010;
+      --ok: #34D399;
+      --ok-glow: rgba(52, 211, 153, 0.55);
+      --err: #FD2634;
+    }
+
+    html[data-theme="gradient"] {
+      --bg: #101010;
+      --bg-image:
+        radial-gradient(115% 75% at 10% 0%, rgba(253, 38, 52, 0.24) 0%, rgba(255, 107, 33, 0.11) 42%, rgba(16, 16, 16, 0) 76%),
+        radial-gradient(90% 70% at 96% 100%, rgba(255, 224, 20, 0.11) 0%, rgba(16, 16, 16, 0) 72%);
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 107, 33, 0.12);
+      --ink: #F7F6F2;
+      --muted: #B6AFA8;
+      --dim: #7F7770;
+      --line: rgba(255, 107, 33, 0.24);
+      --line-strong: rgba(255, 224, 20, 0.58);
+      --btn-bg: var(--fire);
+      --btn-fg: #101010;
+      --btn-hover: var(--fire);
+      --btn-filter: brightness(1.07);
+      --seg-active-bg: var(--fire);
+      --seg-active-fg: #101010;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F7F6F2;
+      --bg-image: none;
+      --surface: #ECEBE5;
+      --surface-hover: #E3E2DB;
+      --ink: #111111;
+      --muted: #52514E;
+      --dim: #7C7B76;
+      --line: rgba(17, 17, 17, 0.12);
+      --line-strong: rgba(17, 17, 17, 0.34);
+      --btn-bg: #111111;
+      --btn-fg: #F7F6F2;
+      --btn-hover: #242424;
+      --btn-filter: none;
+      --seg-active-bg: #111111;
+      --seg-active-fg: #F7F6F2;
+      --ok: #10B981;
+      --ok-glow: rgba(16, 185, 129, 0.45);
+      --err: #D91E2A;
+    }
+
+    * { box-sizing: border-box; }
+    html.preload *, html.preload *::before, html.preload *::after { transition: none !important; }
+    html, body {
+      width: 282px;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image: var(--bg-image);
+      color: var(--ink);
+      font: 400 12px/1.4 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      position: relative;
+      overflow: hidden;
+    }
+    .accent-bar {
+      height: 0;
+      width: 100%;
+      background: var(--fire);
+    }
+    html[data-theme="gradient"] .accent-bar {
+      height: 2.5px;
+    }
+    .hero {
+      height: 46px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 10px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 8px; }
+    .mascot { width: 25px; height: 20px; display: block; flex: none; }
+    .wordmark {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    html[data-theme="gradient"] .wordmark {
+      background: var(--fire);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+    .tag { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .ver { font-size: 9.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+
+    .body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 9px; }
+    .status-card {
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dim);
+      flex: none;
+    }
+    .dot.ok { background: var(--ok); box-shadow: 0 0 7px var(--ok-glow); }
+    .dot.err { background: var(--err); box-shadow: 0 0 7px rgba(253, 38, 52, 0.55); }
+    .saved-line { font-size: 11.5px; color: var(--muted); padding-left: 14px; font-variant-numeric: tabular-nums; }
+
+    .actions { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+    button {
+      font: 600 12px/1 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+      border: 0;
+      cursor: pointer;
+      height: 32px;
+      padding: 0 12px;
+      transition: background 110ms ease, border-color 110ms ease, color 110ms ease, filter 110ms ease, opacity 110ms ease;
+    }
+    button:disabled { opacity: 0.45; cursor: default; }
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--btn-hover); filter: var(--btn-filter); }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-weight: 500;
+      padding: 0 10px;
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--line-strong); }
+
+    .copy-time { font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .problem { font-size: 11px; color: var(--err); line-height: 1.35; }
+    .problem:empty { display: none; }
+
+    .prefs {
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .seg button {
+      height: 23px;
+      padding: 0 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--muted);
+      border-right: 1px solid var(--line);
+    }
+    .seg button:last-child { border-right: 0; }
+    .seg button:hover { color: var(--ink); background: var(--surface-hover); }
+    .seg button.active {
+      background: var(--seg-active-bg);
+      color: var(--seg-active-fg);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="accent-bar"></div>
+    <header class="hero">
+      <div class="brand-lockup">
+        <img class="mascot" id="mascot-img" src="icons/mascot-05A-white.svg" alt="kravt_">
+        <span class="wordmark">kravt_</span>
+      </div>
+      <div class="hero-meta">
+        <span class="tag">X-Analyzer</span>
+        <span class="ver" id="version">v2.3.0</span>
+      </div>
+    </header>
+    <main class="body">
+      <section class="status-card">
+        <div class="status-row">
+          <span class="dot" id="native-dot"></span>
+          <span id="native-status">Перевірка…</span>
+        </div>
+        <div class="saved-line" id="saved-line">—</div>
+      </section>
+
+      <div class="actions">
+        <button id="sync-btn" class="btn-primary">Синхронізувати</button>
+        <button id="open-btn" class="btn-ghost">Закладки ↗</button>
+      </div>
+
+      <div class="copy-time" id="copy-time">Останнє копіювання: ще не було</div>
+      <div class="problem" id="problem"></div>
+
+      <section class="prefs">
+        <div class="pref-row">
+          <span id="lbl-theme">Тема</span>
+          <div class="seg" id="theme-seg">
+            <button type="button" data-theme="bw" class="active">Ч/Б</button>
+            <button type="button" data-theme="gradient">Градієнт</button>
+            <button type="button" data-theme="light">Світла</button>
+          </div>
+        </div>
+        <div class="pref-row">
+          <span id="lbl-lang">Мова</span>
+          <div class="seg" id="lang-seg">
+            <button type="button" data-lang="uk" class="active">UK</button>
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="ru">RU</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="ui-shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
